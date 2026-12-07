@@ -2,12 +2,12 @@
 
 | 项目 | 内容 |
 |---|---|
-| 组号 | 第【4】组 |
-| 姓名 | 【陈嘉洋】 |
-| 学号 | 【2025020019】 |
-| 专业班级 | 【DT1】 |
+| 组号 | 第4组 |
+| 姓名 | 陈嘉洋 |
+| 学号 | 2025020019 |
+| 专业班级 | DT1 |
 | 实验日期 | 2026-12-07 |
-| GitHub 仓库 | 【粘贴仓库链接】 |
+| GitHub 仓库 | https://github.com/chenjiayang452/work |
 
 ---
 
@@ -18,7 +18,7 @@
 | 宿主机 | Windows（VirtualBox 虚拟机） |
 | 虚拟机 | Oracle VM VirtualBox，主机名 `chen-VirtualBox` |
 | 操作系统 | Ubuntu 20.04 LTS（focal），内核 `5.x`，x86_64 |
-| 处理器 / 内存 | 【2】核 / 【40】GB |
+| 处理器 / 内存 | 2核 / 40GB |
 | 磁盘 | 29 GB，可用约 17 GB |
 | Python | 3.8.10（系统自带 `python3`） |
 | ROS 版本 | ROS1 Noetic（`ros-noetic-desktop-full`，共安装 234 个 ROS 包） |
