@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务4：仿真场景
+
+  来源：Gazebo Classic 11 打开 Insert 里的空世界（只有 ground_plane + sun），
+        在 File -> Save World As 中另存为 worlds/week3.world，
+        再把 Save 生成的 <gui> 视角信息与 <physics> 段保留下来，
+        这样用 world_name 重载时相机视角与步长都和录制时一致。
+  载入方式：
+        roslaunch beginner_tutorials week3_bringup.launch
+        或在 roslaunch 外面单独指定：world_name:=$(find beginner_tutorials)/worlds/week3.world
+-->
+<sdf version="1.6">
+  <world name="week3">
+
+    <!-- 物理步长 1 ms：小车质量小、轮径小，步长过大会出现车轮陷进地面 -->
+    <physics type="ode">
+      <max_step_size>0.001</max_step_size>
+      <real_time_update_rate>1000</real_time_update_rate>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <!-- 环境光：默认偏暗，稍微提亮便于截图观察车体方向 -->
+    <scene>
+      <ambient>0.6 0.6 0.6 1.0</ambient>
+      <background>0.75 0.8 0.88 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- 空世界自带的两个模型：太阳光 与 无限大地面 -->
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- 保存世界时 Gazebo 写入的视角，重载后仍是同一观察角度 -->
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose frame="">-1.6 -1.6 1.5 0 0.42 2.36</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+
+  </world>
+</sdf>

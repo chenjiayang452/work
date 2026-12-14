@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务2：一次性启动 4 个静态 TF 发布节点。
+  约定（REP 103）：x 向前、y 向左、z 向上，角度单位用弧度。
+
+  static_transform_publisher 的参数顺序是：
+      x y z yaw pitch roll parent_frame child_frame
+  注意 rpy 与“yaw pitch roll”的顺序差别，写反了坐标系会整体朝错方向看得非常别扭。
+
+  运行前务必先关闭 use_sim_time（任务2、3 使用系统时间）：
+      rosparam set /use_sim_time false
+-->
+<launch>
+
+  <!-- ① 激光雷达：沿 X 前移 0.12 m、沿 Z 上移 0.15 m，朝向与车体一致 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_laser"
+        args="0.12 0.0 0.15 0 0 0 base_link laser"/>
+
+  <!-- ② IMU：置于车体中心正上方 0.10 m，轴向与车体一致 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_imu"
+        args="0.0 0.0 0.10 0 0 0 base_link imu_link"/>
+
+  <!-- ③ 相机：任务书给定，沿 X 前移 0.20 m、沿 Z 上移 0.30 m，方向与车体一致 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_camera"
+        args="0.20 0.0 0.30 0 0 0 base_link camera_link"/>
+
+  <!-- ④ 相机光学坐标系（REP 103）：z 向前、x 向右、y 向下
+         由 camera_link 绕 z 转 -90°、再绕 x 转 -90° 得到，
+         等价于 yaw=-π/2、pitch=0、roll=-π/2 -->
+  <node pkg="tf2_ros" type="static_transform_publisher" name="tf_camera_optical"
+        args="0.0 0.0 0.0 -1.5708 0.0 -1.5708 camera_link camera_optical_frame"/>
+
+</launch>

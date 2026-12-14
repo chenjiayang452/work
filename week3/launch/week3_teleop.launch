@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务4：键盘控制
+  必须在**自己独占的终端**里运行（键盘事件只发给有焦点的窗口）：
+      rosrun teleop_twist_keyboard teleop_twist_keyboard.py
+  或：
+      roslaunch beginner_tutorials week3_teleop.launch
+
+  按键（teleop_twist_keyboard）：
+      i / ,  前进 / 后退        j / l  左转 / 右转
+      k      停车               q / z  提速 / 降速
+      u o m . 斜向运动
+-->
+<launch>
+  <arg name="cmd_topic" default="/cmd_vel"/>
+
+  <node pkg="teleop_twist_keyboard" type="teleop_twist_keyboard.py"
+        name="week3_teleop" output="screen">
+    <!-- 插件订阅的是 /cmd_vel；这里保留 remap 便于以后换命名空间 -->
+    <remap from="cmd_vel" to="$(arg cmd_topic)"/>
+  </node>
+</launch>

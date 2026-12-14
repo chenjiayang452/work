@@ -1,0 +1,56 @@
+<?xml version="1.0"?>
+<!--
+  Week3 任务4：载入自定义世界 + 生成四轮小车 + 启动 robot_state_publisher
+
+  用法：
+      roslaunch beginner_tutorials week3_bringup.launch
+      # 换个世界文件：
+      roslaunch beginner_tutorials week3_bringup.launch world_name:=$(pwd)/worlds/week3.world
+
+  说明：
+    - 这里 use_sim_time 必须为 true：Gazebo 会发布 /clock，整个系统的时间由它驱动；
+      回放 bag 时也要为 true，并用 rosbag play 的 clock 选项提供仿真时钟。
+    - robot_state_publisher 负责把 URDF 里的 fixed 关节发到 /tf_static，
+      因此录包时要一并记录 /tf_static，否则回放时传感器坐标系会缺失。
+-->
+<launch>
+
+  <arg name="world_name"  default="$(find beginner_tutorials)/worlds/week3.world"/>
+  <arg name="model"       default="$(find beginner_tutorials)/urdf/week3_car.urdf"/>
+  <arg name="use_sim_time" default="true"/>
+  <arg name="paused"      default="false"/>
+  <arg name="gui"         default="true"/>
+
+  <!-- 出生位姿：z 稍微抬高 5 cm，落体后轮子正好接触地面，避免初始穿模 -->
+  <arg name="x" default="0.0"/>
+  <arg name="y" default="0.0"/>
+  <arg name="z" default="0.05"/>
+  <arg name="yaw" default="0.0"/>
+
+  <!-- ① 统一系统时间来源 -->
+  <param name="/use_sim_time" value="$(arg use_sim_time)"/>
+
+  <!-- ② 用 gazebo_ros 的 empty_world.launch 作为启动器，
+         只把 world_name 换成本周保存的场景，从而“重载”世界 -->
+  <include file="$(find gazebo_ros)/launch/empty_world.launch">
+    <arg name="world_name"   value="$(arg world_name)"/>
+    <arg name="paused"       value="$(arg paused)"/>
+    <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+    <arg name="gui"          value="$(arg gui)"/>
+  </include>
+
+  <!-- ③ 把 URDF 读进参数服务器；用 xacro 解析，纯 URDF 也能直接通过 -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro '$(arg model)'"/>
+
+  <!-- ④ 发布 /tf_static（URDF 中的 fixed 关节）与 /joint_states 的静态部分 -->
+  <node pkg="robot_state_publisher" type="robot_state_publisher"
+        name="robot_state_publisher" output="screen"/>
+
+  <!-- ⑤ 把车模生成到 Gazebo 中：-urdf 表示从参数服务器读 URDF -->
+  <node pkg="gazebo_ros" type="spawn_model" name="spawn_week3_car"
+        output="screen"
+        args="-urdf -param robot_description -model week3_car
+              -x $(arg x) -y $(arg y) -z $(arg z) -Y $(arg yaw)"/>
+
+</launch>

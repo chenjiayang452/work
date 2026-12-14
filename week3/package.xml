@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!-- Week3：在 Week2 的 beginner_tutorials 基础上增加服务与 TF 依赖。
+     format="2" 是 Noetic 的写法，build_depend/exec_depend 分开声明。 -->
+<package format="2">
+  <name>beginner_tutorials</name>
+  <version>0.1.0</version>
+  <description>Week3 实习：ROS 服务、TF 坐标变换、RViz 对比与 Gazebo 四轮车仿真。</description>
+
+  <maintainer email="chenjiayang452@example.com">chenjiayang</maintainer>
+  <license>BSD</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <!-- ① 编译期：message_generation 是 .srv 生成 Python/C++ 类型的核心依赖 -->
+  <build_depend>message_generation</build_depend>
+  <build_depend>rospy</build_depend>
+  <build_depend>std_msgs</build_depend>
+  <build_depend>geometry_msgs</build_depend>
+  <build_depend>turtlesim</build_depend>
+  <build_depend>tf2_ros</build_depend>
+
+  <!-- ② 运行期：message_runtime 提供生成出来的服务类型 -->
+  <exec_depend>message_runtime</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>turtlesim</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>tf2_tools</exec_depend>
+  <exec_depend>tf</exec_depend>
+  <exec_depend>rviz</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>joint_state_publisher</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>gazebo_ros</exec_depend>
+  <exec_depend>gazebo_plugins</exec_depend>
+  <exec_depend>teleop_twist_keyboard</exec_depend>
+
+  <export/>
+</package>
