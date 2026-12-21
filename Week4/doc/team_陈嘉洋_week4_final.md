@@ -356,9 +356,13 @@ orientation  : (0.000000, 0.000000, 0.331007, 0.943628)
 
 **为什么要"按整圈折算"**：读回值和设备方向都落在 (−180°, 180°]，但两者相减可能得到 350° 这种"看起来很大、其实只差 10°"的数值。所以角差要折算：`((Δ + 180) % 360) - 180`，落在 (−180°, 180°]。本方案的角差是 0，不折算也看不出来，但换成 yaw=179°、设备方向=−179° 时就必须折算，否则会误判成 358° 的偏差。
 
-**车头与设备方向对照图**：蓝箭头是导出目标的朝向，绿箭头是"停车点→设备"的方向，两者在本方案里完全重合（角差 0）；红虚线是任务书要求的"位置合法、朝向错误"副本：
+**车头与设备方向对照图**：蓝箭头是**从 `goal_preview.json` 读回**的朝向（用 `2·atan2(z, w)` 算出来的 yaw，不是直接抄配置里的数字），绿箭头是"停车点→设备"的方向，两者在本方案里完全重合（角差 0）；红虚线是任务书要求的"位置合法、朝向错误"副本（+25°）：
 
 ![车头方向与设备方向对照](../imgs/03-goal-direction.png)
+
+> 这张图的箭头起点和朝向都由 `scripts/draw_map.py` 从 `results/goal_preview.json` 里读出来再画：
+> 位置取 `position.x/y`，朝向取 `2·atan2(orientation.z, orientation.w)`。这样做才是任务书说的"读回图"——
+> 如果直接从 `waypoints.yaml` 抄 yaw 去画，就等于跳过了"读回"这一步，图上"一致"也就不是证据了。
 
 ### 2.8 朝向错误副本的复核
 
@@ -509,7 +513,7 @@ orientation  : (0.000000, 0.000000, 0.331007, 0.943628)
 | 点位配置 | `sites/park_a/waypoints.yaml` | `frame`、`points`（含 `name,x,y,yaw`） |
 | 生成代码 | `scripts/make_config.py` | 计算 Δ、θ、四元数并写两份 YAML |
 | 校验程序 | `scripts/check_config.py` | 20 项逐项检查，输出 PASS/FAIL/SKIP |
-| 绘图程序 | `scripts/draw_map.py` | 生成两张图 |
+| 绘图程序 | `scripts/draw_map.py` | 生成两张图；图3 的箭头从 `goal_preview.json` 读回 |
 | 错误副本生成 | `scripts/make_bad_copies.py` | 生成三份副本（缺字段/越界/朝向错） |
 | 导出与复核程序 | `scripts/export_goal.py` | 导出 goal_preview.json 并读回核对 |
 | 错误副本 | `tests/error_missing_field/`、`tests/error_out_of_bounds/`、`tests/error_wrong_yaw/` | 每份都在 `park_a/` 子目录下 |

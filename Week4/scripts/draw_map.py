@@ -10,6 +10,7 @@
 图里的中文标注在找不到中文字体时自动回退为英文，避免出现方块乱码。
 """
 import argparse
+import json
 import math
 import sys
 from pathlib import Path
@@ -164,12 +165,31 @@ def draw_annotated(site, wp, out_path):
 
 
 # --------------------------------------------- 图3：车头方向与设备方向对照
-def draw_direction(site, wp, wrong_wp, out_path, tol_deg):
+def read_goal(goal_json):
+    """从 goal_preview.json 读回位置与四元数，还原纯偏航角（度）。"""
+    g = json.loads(Path(goal_json).read_text(encoding="utf-8"))
+    o = g["orientation"]
+    yaw = 2.0 * math.atan2(o["z"], o["w"])          # 纯偏航：θ = 2·atan2(z, w)
+    yaw_deg = (math.degrees(yaw) + 180.0) % 360.0 - 180.0
+    return g, yaw_deg
+
+
+def draw_direction(site, wp, wrong_wp, out_path, tol_deg, goal_json=None):
     pt = wp["points"][0]
     dev = site["device"]
-    dx, dy = dev["x"] - pt["x"], dev["y"] - pt["y"]
+
+    # 目标朝向 / 位置：优先用 goal_preview.json 的“读回值”，没有文件才退回配置值
+    from_file = False
+    if goal_json and Path(goal_json).is_file():
+        goal, theta_goal = read_goal(goal_json)
+        px, py = goal["position"]["x"], goal["position"]["y"]
+        from_file = True
+    else:
+        theta_goal = float(pt["yaw"])
+        px, py = float(pt["x"]), float(pt["y"])
+
+    dx, dy = dev["x"] - px, dev["y"] - py
     theta_dev = math.degrees(math.atan2(dy, dx))
-    theta_goal = float(pt["yaw"])
     theta_wrong = float(wrong_wp["points"][0]["yaw"]) if wrong_wp else None
     diff = (theta_goal - theta_dev + 180.0) % 360.0 - 180.0
     if abs(diff) < 5e-5:          # 显示精度 0.0001°，避免出现 -0.0000
@@ -178,15 +198,15 @@ def draw_direction(site, wp, wrong_wp, out_path, tol_deg):
     fig, ax = plt.subplots(figsize=(11.5, 8.2), dpi=150)
     b = site["bounds"]
     base_map(ax, site,
-             L("任务3：导出目标的朝向复核（蓝=目标，绿=设备方向，红=错误副本）\n停车区 bounds：x∈[%s, %s]，y∈[%s, %s]"
+             L("任务3：读回目标的朝向复核（蓝=从 JSON 读回的 yaw，绿=设备方向，红=错误副本）\n停车区 bounds：x∈[%s, %s]，y∈[%s, %s]"
                % (b["xmin"], b["xmax"], b["ymin"], b["ymax"]),
-               "Task 3: heading check (blue=goal, green=device, red=wrong copy)\nparking bounds: x in [%s, %s], y in [%s, %s]"
+               "Task 3: read-back heading check (blue=yaw read from JSON, green=device, red=wrong copy)\nparking bounds: x in [%s, %s], y in [%s, %s]"
                % (b["xmin"], b["xmax"], b["ymin"], b["ymax"])))
 
-    ax.plot([pt["x"]], [pt["y"]], "o", color="#d9480f", ms=10, zorder=7)
-    ax.annotate(L("%s (%.2f, %.2f)" % (pt["name"], pt["x"], pt["y"]),
-                  "%s (%.2f, %.2f)" % (pt["name"], pt["x"], pt["y"])),
-                xy=(pt["x"], pt["y"]), xytext=(pt["x"] - 0.2, pt["y"] - 0.6),
+    ax.plot([px], [py], "o", color="#d9480f", ms=10, zorder=7)
+    ax.annotate(L("%s (%.2f, %.2f)" % (pt["name"], px, py),
+                  "%s (%.2f, %.2f)" % (pt["name"], px, py)),
+                xy=(px, py), xytext=(px - 0.2, py - 0.6),
                 fontsize=10, color="#d9480f", zorder=8)
     ax.plot([dev["x"]], [dev["y"]], "s", color="#c92a2a", ms=11, zorder=7)
     ax.annotate(L("设备 (%.2f, %.2f)" % (dev["x"], dev["y"]),
@@ -194,25 +214,27 @@ def draw_direction(site, wp, wrong_wp, out_path, tol_deg):
                 xy=(dev["x"], dev["y"]), xytext=(dev["x"] + 0.15, dev["y"] + 0.1),
                 fontsize=10, color="#c92a2a", zorder=8)
 
-    arrow(ax, pt["x"], pt["y"], theta_dev, math.hypot(dx, dy), color="#2b8a3e")
-    arrow(ax, pt["x"], pt["y"], theta_goal, 3.0, color="#1864ab")
+    arrow(ax, px, py, theta_dev, math.hypot(dx, dy), color="#2b8a3e")
+    arrow(ax, px, py, theta_goal, 3.0, color="#1864ab")
     if theta_wrong is not None:
-        arrow(ax, pt["x"], pt["y"], theta_wrong, 3.0, color="#c92a2a", ls="--")
+        arrow(ax, px, py, theta_wrong, 3.0, color="#c92a2a", ls="--")
 
     # 角度弧：设备方向 vs 目标方向 vs 错误方向
     r = 1.15
-    ax.add_patch(Arc((pt["x"], pt["y"]), 2 * r, 2 * r, theta1=0, theta2=theta_goal,
+    ax.add_patch(Arc((px, py), 2 * r, 2 * r, theta1=0, theta2=theta_goal,
                      color="#1864ab", lw=1.4, ls=":", zorder=5))
     if theta_wrong is not None:
-        ax.add_patch(Arc((pt["x"], pt["y"]), 2 * r + 0.25, 2 * r + 0.25,
+        ax.add_patch(Arc((px, py), 2 * r + 0.25, 2 * r + 0.25,
                          theta1=theta_goal, theta2=theta_wrong,
                          color="#c92a2a", lw=1.4, zorder=5))
 
     lines = [
         L("设备方向  atan2(Δy,Δx) = %.4f°" % theta_dev,
           "device direction = %.4f deg" % theta_dev),
-        L("目标 yaw（读回一致） = %.4f°" % theta_goal,
-          "goal yaw = %.4f deg" % theta_goal),
+        L("%s 2·atan2(z,w) = %.4f°"
+          % ("读回 yaw " if from_file else "配置 yaw ", theta_goal),
+          "%s 2*atan2(z,w) = %.4f deg"
+          % ("read-back yaw" if from_file else "config yaw", theta_goal)),
         L("角差（整圈折算） = %+.4f°  → 容差 ±%.1f° %s"
           % (diff, tol_deg, "通过" if abs(diff) <= tol_deg else "不通过"),
           "difference = %+.4f deg  -> tol %.1f deg %s"
@@ -230,7 +252,8 @@ def draw_direction(site, wp, wrong_wp, out_path, tol_deg):
             zorder=10)
 
     handles = legend_items() + [
-        Line2D([], [], color="#1864ab", lw=2, label=L("目标车头方向", "goal heading")),
+        Line2D([], [], color="#1864ab", lw=2,
+               label=L("读回的目标朝向", "read-back goal heading")),
         Line2D([], [], color="#c92a2a", lw=2, ls="--",
                label=L("错误副本（位置合法、朝向错）", "wrong copy (valid position, bad yaw)")),
     ]
@@ -246,6 +269,8 @@ def main(argv=None):
     p.add_argument("--site-dir", default=str(ROOT / "sites" / "park_a"))
     p.add_argument("--wrong-site", default=str(ROOT / "tests" / "error_wrong_yaw" / "park_a"))
     p.add_argument("--out-dir", default=str(ROOT / "imgs"))
+    p.add_argument("--goal-json", default=str(ROOT / "results" / "goal_preview.json"),
+                   help="任务3 的读回来源；文件不存在时退回用配置里的 yaw")
     p.add_argument("--tol-deg", type=float, default=1.0)
     a = p.parse_args(argv)
 
@@ -255,7 +280,8 @@ def main(argv=None):
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     draw_annotated(site, wp, out / "01-map-annotated.png")
-    draw_direction(site, wp, wrong_wp, out / "03-goal-direction.png", a.tol_deg)
+    draw_direction(site, wp, wrong_wp, out / "03-goal-direction.png", a.tol_deg,
+                   goal_json=a.goal_json)
     return 0
 
 
