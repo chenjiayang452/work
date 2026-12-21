@@ -1,0 +1,44 @@
+校验目录：tests\error_wrong_yaw\park_a
+==========================================================================
+[01] PASS site.yaml 文件存在
+       -> site.yaml
+[02] PASS site.yaml 可被 yaml.safe_load 解析
+       -> 解析成功
+[03] PASS site.yaml 顶层为映射
+       -> 类型 dict
+[04] PASS waypoints.yaml 文件存在
+       -> waypoints.yaml
+[05] PASS waypoints.yaml 可被 yaml.safe_load 解析
+       -> 解析成功
+[06] PASS waypoints.yaml 顶层为映射
+       -> 类型 dict
+[07] PASS map_id 存在且为非空字符串
+       -> map_id='park_a'
+[08] PASS map_id 与所在目录名一致
+       -> 目录名=park_a
+[09] PASS bounds 存在且为映射，含 xmin/xmax/ymin/ymax
+       -> 键=xmin,xmax,ymin,ymax
+[10] PASS bounds 的四个值均为有限数值
+       -> 均为有限数值
+[11] PASS 边界顺序 xmin<xmax 且 ymin<ymax
+       -> x:[0.0, 4.0] y:[0.0, 3.0]
+[12] PASS device 存在且 x/y 为有限数值
+       -> device={'x': 6.0, 'y': 5.0}
+[13] PASS frame 字段存在且等于 'map'
+       -> frame=map
+[14] PASS points 为只含一个点的列表
+       -> len(points)=1
+[15] PASS points[0] 为映射
+       -> type=dict
+[16] PASS 必填字段（name/x/y/yaw）齐全
+       -> 四个字段都在
+[17] PASS name 为非空字符串
+       -> name='P1'
+[18] PASS x/y/yaw 均为有限数值
+       -> x=1.0 y=1.0 yaw=63.6598
+[19] PASS 点位在停车区闭区间内
+       -> (1.0, 1.0) in x[0.0,4.0] and y[0.0,3.0]
+[20] PASS yaw 已折算在 (-180, 180] 内（人工核对约定）
+       -> yaw=63.6598
+--------------------------------------------------------------------------
+共 20 项：通过 20 项，未通过 0 项，跳过 0 项
