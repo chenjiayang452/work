@@ -1,0 +1,15 @@
+case,expected,actual,ok,detail
+C1_旧运行,REJECT:old_run,REJECT:old_run,PASS,status=3 run=W5R-000 goal=W5G-101 map=park_a
+C2_其他目标,REJECT:other_goal,REJECT:other_goal,PASS,status=3 run=W5R-001 goal=W5G-999 map=park_a
+C3_未成功,REJECT:not_success,REJECT:not_success,PASS,status=2 run=W5R-001 goal=W5G-101 map=park_a
+C4_场地不符,REJECT:map_mismatch,REJECT:map_mismatch,PASS,status=3 run=W5R-001 goal=W5G-101 map=p3_map
+C5_正确成功,ACCEPT:success_status_3,ACCEPT:success_status_3,PASS,success_ns=1700000001000000000
+C6_位置恰好0.35,TIMING:accumulating,TIMING:accumulating,PASS,"pos=(1.3500, 1.0000) err=0.3500000000 (0.0000000000 vs 0.35)"
+C7_位置略超0.3501,ARMED:position_over,ARMED:position_over,PASS,"pos=(1.3501, 1.0000) err=0.3501000000 (0.0001000000 vs 0.35)"
+C8_缺定位,ARMED:pose_missing,ARMED:pose_missing,PASS,pose_stamp offset=missing s
+C9_位姿过期,ARMED:pose_stale,ARMED:pose_stale,PASS,pose_stamp offset=-1.0 s
+C10_未来位姿,ARMED:pose_future,ARMED:pose_future,PASS,pose_stamp offset=1.0 s
+C11_重复时间戳,ARMED:duplicate_stamp,ARMED:duplicate_stamp,PASS,first=accumulating second=duplicate_stamp
+C12_乱序时间戳,ARMED:out_of_order,ARMED:out_of_order,PASS,second stamp 比第一条早 10 ms
+C13_采样断档,ARMED:speed_gap,ARMED:speed_gap,PASS,间隔 0.2 s > 阈值 0.05 s
+C14_上一轮成功不串入本轮,旧goal结果REJECT:other_goal + 新goal速度ARMED:not_success,old_goal=REJECT:other_goal new_speed=ARMED:not_success,PASS,first_confirm=True

@@ -1,0 +1,13 @@
+# 三次派发：同一次运行内切换点位，每次派发使用新的目标号
+run_id: W5R-001
+map_id: park_a
+dispatches:
+  - seq: 1
+    point: P1
+    goal_id: W5G-101
+  - seq: 2
+    point: P2
+    goal_id: W5G-102
+  - seq: 3
+    point: P3
+    goal_id: W5G-103

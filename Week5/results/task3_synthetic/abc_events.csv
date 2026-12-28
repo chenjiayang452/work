@@ -1,0 +1,7 @@
+seq,stamp_ns,kind,run_id,goal_id,map_id,point,status,source,verdict,reason
+1,1800000000000000000,dispatch,W5R-001,W5G-101,park_a,P1,,synthetic_switch,ACCEPT,new_dispatch_clears_state
+2,1800000002000000000,dispatch,W5R-001,W5G-102,park_a,P2,,synthetic_switch,ACCEPT,new_dispatch_clears_state
+3,1800000002500000000,goal_result,W5R-001,W5G-101,park_a,,3,synthetic_switch,REJECT,other_goal
+4,1800000003000000000,goal_result,W5R-001,W5G-102,park_a,,3,synthetic_switch,ACCEPT,success_status_3
+70,1800000004400000000,dispatch,W5R-001,W5G-103,park_a,P3,,synthetic_switch,ACCEPT,new_dispatch_clears_state
+71,1800000004500000000,goal_result,W5R-001,W5G-103,park_a,,3,synthetic_switch,ACCEPT,success_status_3

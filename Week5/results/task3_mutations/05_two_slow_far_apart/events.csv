@@ -1,0 +1,3 @@
+seq,stamp_ns,t_rel_s,run_id,goal_id,map_id,source,pose_stamp_ns,pose_age_s,pos_err_m,v_lin_mps,w_ang_rps,state,reason,timer_start_ns,elapsed_s,confirm_ns
+2,1797392896865564240,39.282382,W5R-001,week5_stop_01,p3_map,replay_copy,1797392896865564240,0.0,0.0,0.0,0.0,TIMING,accumulating,1797392896865564240,0.0,
+3,1797392901765564240,44.182382,W5R-001,week5_stop_01,p3_map,replay_copy,1797392901765564240,,0.0,0.0,0.0,ARMED,speed_gap,,,

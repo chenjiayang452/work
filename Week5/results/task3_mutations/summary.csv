@@ -1,0 +1,10 @@
+case,changed_record,expected,actual,ok,interrupt_at_ns,interrupt_reason,restart_ns,observe
+01_normal_real,无修改（原始实测记录）,正常段只产生一次确认,confirm_t=41.188 s (baseline 41.188 s),PASS,1797392891506135282,speed_over,1797392896765564240,确认时刻 confirm_t=41.188 s (baseline 41.188 s)；本副本只改一处。
+02_position_over,第 3790 条（t=39.791 s）err 改为 0.40 m,更晚：打断后需重新积满 2 秒,confirm_t=41.807 s (baseline 41.188 s),PASS,1797392891506135282,speed_over,1797392897385519995,确认时刻 confirm_t=41.807 s (baseline 41.188 s)；本副本只改一处。
+03_speed_over,第 3818 条（t=40.085 s）v 改为 0.05 m/s,更晚：打断后需重新积满 2 秒,confirm_t=42.101 s (baseline 41.188 s),PASS,1797392891506135282,speed_over,1797392897679491336,确认时刻 confirm_t=42.101 s (baseline 41.188 s)；本副本只改一处。
+04_sampling_gap,删除 t=39.682~39.982 s 的记录（约 0.3 s 断档）,更晚：打断后需重新积满 2 秒,confirm_t=42.007 s (baseline 41.188 s),PASS,1797392891506135282,speed_over,1797392897584473065,确认时刻 confirm_t=42.007 s (baseline 41.188 s)；本副本只改一处。
+05_two_slow_far_apart,只保留两条相隔 4.9 s 的低速记录,不得确认,no confirm,PASS,,speed_gap,,间隔 4.9 s > 0.05 s，第一条后计时被断档清零
+06_duplicate_stamp,第 3799 条复制一条相同纳秒戳,更晚（重复戳不能延续计时）,confirm_t=41.902 s,PASS,,duplicate_stamp,1797392897479461333,重复戳被拒绝，计时清零
+07_out_of_order,第 3799 条之后插入一条早 5 ms 的倒序记录,更晚（乱序时间不能延续计时）,confirm_t=41.902 s,PASS,,out_of_order,1797392897479461333,乱序戳被拒绝，计时清零
+08_old_goal_success,派发后 0.5 s 插入旧目标号 W5G-999 的 status=3,不改变（旧目标成功被拒绝）,confirm_t=41.188 s,PASS,,other_goal,1797392896765564240,旧目标结果被 REJECT:other_goal，不激活本轮成功标志
+09_messages_after_confirm,确认后再追加 20 条静止速度记录,不改变（不再产生第二次确认）,confirm_count=1,PASS,,already_confirmed,,确认后的记录 reason=already_confirmed

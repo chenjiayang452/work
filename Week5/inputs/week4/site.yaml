@@ -1,0 +1,15 @@
+# Week4 场地配置（任务1）
+# map_id 必须与所在目录名一致
+map_id: park_a
+
+# 矩形停车区边界（闭区间），单位：米
+bounds:
+  xmin: 0.0
+  xmax: 4.0
+  ymin: 0.0
+  ymax: 3.0
+
+# 被拍摄设备的位置，单位：米
+device:
+  x: 6.0
+  y: 5.0

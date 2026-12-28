@@ -1,0 +1,6 @@
+stream,topic,frames,count,unit,t_start_s,t_end_s,max_gap_s
+/odom,nav_msgs/Odometry,odom -> base_link,7667,"m/s, rad/s",-0.912017979,79.574618972,0.014091493
+/tf map->odom,tf2_msgs/TFMessage,map -> odom,806,"m, m, rad",0.0,80.451073586,0.101314804
+/amcl_pose,geometry_msgs/PoseWithCovarianceStamped,map,30,m,-13.191584861,68.158766541,24.784014924
+camera image0,sensor_msgs/Image,color0,798,px,-0.828787079,79.525247579,0.124598563
+common interval,all four,—,—,—,0.0,68.158766541,—

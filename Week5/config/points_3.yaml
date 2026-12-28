@@ -1,0 +1,17 @@
+# Week5 三点配置：保留 Week4 的 P1，新增 P2/P3（两个有效点）
+# 校验：点名唯一 / 坐标落在 site.bounds 闭区间内 / 朝向=atan2(设备-停车点) / 名单升序
+frame: map
+map_id: park_a
+points:
+  - name: P1
+    x: 1.0
+    y: 1.0
+    yaw: 38.6598
+  - name: P2
+    x: 3.0
+    y: 1.0
+    yaw: 53.1301
+  - name: P3
+    x: 2.0
+    y: 2.5
+    yaw: 32.0054

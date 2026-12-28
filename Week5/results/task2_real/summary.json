@@ -1,0 +1,30 @@
+{
+  "run_id": "W5R-001",
+  "goal_id": "week5_stop_01",
+  "map_id": "p3_map",
+  "target": {
+    "x": -5.322054696,
+    "y": 12.450762265,
+    "yaw_deg": 89.353505
+  },
+  "dispatch_ns": 1797392857583182703,
+  "success_ns": 1797392891506135282,
+  "success_err_m": 0.3491,
+  "success_source": "offline_manual_basis",
+  "success_basis": "录包为手动驾驶，无导航动作结果；复合位姿(map->odom ∘ odom->base_link)到目标的平面误差首次 ≤ 0.35 m 的时刻标注为离线成功事件",
+  "timer_start_ns": 1797392896765564240,
+  "confirm_ns": 1797392898771371397,
+  "confirmed": true,
+  "confirm_source": "offline_manual_replay",
+  "thresholds": {
+    "dist_max": 0.35,
+    "v_max": 0.02,
+    "w_max": 0.02,
+    "max_gap": 0.05,
+    "pose_max_age": 0.5,
+    "min_hold": 2.0
+  },
+  "records_processed": 6492,
+  "confirm_t_rel_s": 41.1882,
+  "hold_elapsed_s": 2.0058
+}

@@ -1,0 +1,3 @@
+case,v_cmd,confirmed,confirm_t_s,last_reason,note
+持续低速缓行_0.03mps,0.03,False,,speed_over,缓行期间不得确认
+真正停稳_0.005mps,0.005,True,2.2,already_confirmed,对照：应确认

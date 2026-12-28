@@ -1,0 +1,12 @@
+field,meaning,example
+seq,事件序号（同一用例内递增）,—
+stamp_ns,事件时间，纳秒（ROS 消息头/派发时刻）,ns，整数
+kind,事件类型：dispatch / goal_result / speed,—
+run_id,一次运行编号，运行内不变,W5R-001
+goal_id,一次派发的目标号，每次派发新开,W5G-101
+map_id,地图标识（同地图才能比较位置）,park_a / p3_map
+point,点位名称（与 goal_id 不同层次）,P1
+status,导航结果状态，3=SUCCEEDED,actionlib_msgs/GoalStatus
+source,事件来源：synthetic_offline / offline_manual_basis / replay,—
+verdict,事件是否被接受：ACCEPT / REJECT,—
+reason,接受或拒绝的具体理由,old_run、other_goal、position_over…

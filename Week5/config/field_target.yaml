@@ -1,0 +1,11 @@
+# Week5 现场单点目标（来自任务书“现场单点输入”，离线使用）
+# 录包 week5_stop.bag 为手动驾驶：没有导航动作结果，成功事件为离线标注（见报告 3.3）
+run_id: W5R-001
+goal_id: week5_stop_01
+map_id: p3_map
+frame_id: map
+point_name: week5_stop_01
+x: -5.322054696
+y: 12.450762265
+yaw_deg: 89.353505
+source: offline_manual_basis   # 现场判断依据：手动驾驶录包 + 实测目标

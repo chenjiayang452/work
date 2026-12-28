@@ -1,0 +1,8 @@
+item,ok,detail
+map_id（场地标识）,PASS,site.map_id='park_a'
+目标名称,PASS,waypoints.name='P1' goal.name='P1'
+参考系,PASS,waypoints.frame='map' goal.frame_id='map'
+点位坐标 = goal.position,PASS,"point=(1.0, 1.0)  goal=(1.0, 1.0)"
+朝向 = yaw（四元数反算一致）,PASS,yaw_waypoints=38.6598  quat_back=38.6598
+朝向 = 停车点->设备方向,PASS,atan2=38.6598  yaw=38.6598
+z 坐标为 0,PASS,z=0.0
